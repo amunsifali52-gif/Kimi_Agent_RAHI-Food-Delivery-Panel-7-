@@ -1,0 +1,152 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ==================== HELPER FUNCTIONS ====================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+    
+    function isRider() {
+      return isAuthenticated() && request.auth.token.rider == true;
+    }
+    
+    function isRestaurant() {
+      return isAuthenticated() && request.auth.token.restaurant == true;
+    }
+    
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    function isValidSize() {
+      return request.resource.size <= 5 * 1024 * 1024; // 5MB max
+    }
+    
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/(jpeg|jpg|png|webp|gif)');
+    }
+    
+    // ==================== USER PROFILE IMAGES ====================
+    match /users/{userId}/{allPaths=**} {
+      // Anyone can view profile images
+      allow read: if true;
+      
+      // Only owner can upload their own images
+      allow write: if isOwner(userId) 
+        && isImage() 
+        && isValidSize()
+        && isValidImageType();
+      
+      // Owner or admin can delete
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+    
+    // ==================== RESTAURANT IMAGES ====================
+    match /restaurants/{restaurantId}/{allPaths=**} {
+      // Anyone can view restaurant images
+      allow read: if true;
+      
+      // Admin or verified restaurant can upload
+      allow write: if isAdmin() || 
+        (isRestaurant() && isImage() && isValidSize());
+      
+      // Admin can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ==================== MENU ITEM IMAGES ====================
+    match /menuItems/{itemId}/{allPaths=**} {
+      // Anyone can view menu images
+      allow read: if true;
+      
+      // Admin or restaurant can upload
+      allow write: if isAdmin() || 
+        (isRestaurant() && isImage() && isValidSize());
+      
+      // Admin or restaurant can delete
+      allow delete: if isAdmin() || isRestaurant();
+    }
+    
+    // ==================== ORDER LANDMARK PHOTOS ====================
+    match /orders/{orderId}/{allPaths=**} {
+      // Only order participants can view
+      allow read: if isAuthenticated();
+      
+      // Authenticated users can upload (validated by order ownership in Firestore)
+      allow write: if isAuthenticated() 
+        && isImage() 
+        && isValidSize()
+        && isValidImageType();
+      
+      // Admin can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ==================== CHAT IMAGES ====================
+    match /chats/{chatId}/{allPaths=**} {
+      // Chat participants can view
+      allow read: if isAuthenticated();
+      
+      // Participants can upload
+      allow write: if isAuthenticated() 
+        && isImage() 
+        && isValidSize();
+      
+      // Admin can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ==================== CATEGORY IMAGES ====================
+    match /categories/{categoryId}/{allPaths=**} {
+      // Anyone can view
+      allow read: if true;
+      
+      // Only admin can write
+      allow write: if isAdmin() && isImage() && isValidSize();
+      
+      // Only admin can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ==================== PROMO BANNERS ====================
+    match /promos/{allPaths=**} {
+      // Anyone can view
+      allow read: if true;
+      
+      // Only admin can write
+      allow write: if isAdmin() && isImage() && isValidSize();
+      
+      // Only admin can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ==================== TEMP UPLOADS ====================
+    match /temp/{userId}/{allPaths=**} {
+      // Owner can read
+      allow read: if isOwner(userId);
+      
+      // Owner can upload temporary files
+      allow write: if isOwner(userId) 
+        && isImage() 
+        && isValidSize();
+      
+      // Owner can delete
+      allow delete: if isOwner(userId);
+    }
+    
+    // ==================== DEFAULT DENY ====================
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

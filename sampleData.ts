@@ -1,0 +1,487 @@
+import type { Restaurant, Category, MenuItem } from '@/types';
+
+// Sample Categories
+export const sampleCategories: Category[] = [
+  {
+    id: 'biryani',
+    name: 'Biryani',
+    nameUrdu: 'بریانی',
+    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400',
+    sortOrder: 1,
+  },
+  {
+    id: 'karahi',
+    name: 'Karahi',
+    nameUrdu: 'کڑاہی',
+    imageUrl: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400',
+    sortOrder: 2,
+  },
+  {
+    id: 'fast-food',
+    name: 'Fast Food',
+    nameUrdu: 'فاسٹ فوڈ',
+    imageUrl: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=400',
+    sortOrder: 3,
+  },
+  {
+    id: 'bbq',
+    name: 'BBQ',
+    nameUrdu: 'باربی کیو',
+    imageUrl: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400',
+    sortOrder: 4,
+  },
+  {
+    id: 'desserts',
+    name: 'Desserts',
+    nameUrdu: 'میٹھے',
+    imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400',
+    sortOrder: 5,
+  },
+  {
+    id: 'drinks',
+    name: 'Drinks',
+    nameUrdu: 'مشروبات',
+    imageUrl: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400',
+    sortOrder: 6,
+  },
+];
+
+// Sample Restaurants
+export const sampleRestaurants: Restaurant[] = [
+  {
+    id: 'rest-1',
+    name: 'Karachi Biryani House',
+    description: 'Authentic Karachi-style biryani made with premium basmati rice and special spices',
+    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800',
+    coverImageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200',
+    cuisine: ['Biryani', 'Pakistani', 'Rice'],
+    rating: 4.8,
+    reviewCount: 1250,
+    deliveryTime: '30-45 min',
+    deliveryFee: 50,
+    minOrder: 300,
+    isOpen: true,
+    openingHours: {
+      monday: { open: '11:00', close: '23:00', isClosed: false },
+      tuesday: { open: '11:00', close: '23:00', isClosed: false },
+      wednesday: { open: '11:00', close: '23:00', isClosed: false },
+      thursday: { open: '11:00', close: '23:00', isClosed: false },
+      friday: { open: '11:00', close: '23:00', isClosed: false },
+      saturday: { open: '11:00', close: '23:00', isClosed: false },
+      sunday: { open: '12:00', close: '22:00', isClosed: false },
+    },
+    address: 'Block 13, Gulshan-e-Iqbal, Karachi',
+    phone: '+92-300-1234567',
+    latitude: 24.8607,
+    longitude: 67.0011,
+    isFeatured: true,
+    isPromoted: true,
+    discount: {
+      type: 'percentage',
+      value: 20,
+      minOrder: 500,
+      code: 'BIRYANI20',
+      description: '20% off on all biryani orders',
+      validUntil: new Date('2024-12-31'),
+    },
+    tags: ['trending', 'popular', 'bestseller'],
+    createdAt: new Date(),
+  },
+  {
+    id: 'rest-2',
+    name: 'Lahore Karahi Point',
+    description: 'Traditional Lahori karahi with desi chicken and mutton',
+    imageUrl: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800',
+    coverImageUrl: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200',
+    cuisine: ['Karahi', 'Pakistani', 'Desi'],
+    rating: 4.6,
+    reviewCount: 890,
+    deliveryTime: '40-55 min',
+    deliveryFee: 70,
+    minOrder: 500,
+    isOpen: true,
+    openingHours: {
+      monday: { open: '12:00', close: '00:00', isClosed: false },
+      tuesday: { open: '12:00', close: '00:00', isClosed: false },
+      wednesday: { open: '12:00', close: '00:00', isClosed: false },
+      thursday: { open: '12:00', close: '00:00', isClosed: false },
+      friday: { open: '12:00', close: '00:00', isClosed: false },
+      saturday: { open: '12:00', close: '00:00', isClosed: false },
+      sunday: { open: '13:00', close: '23:00', isClosed: false },
+    },
+    address: 'MM Alam Road, Gulberg, Lahore',
+    phone: '+92-300-7654321',
+    latitude: 31.5204,
+    longitude: 74.3587,
+    isFeatured: true,
+    isPromoted: false,
+    tags: ['popular', 'dinner'],
+    createdAt: new Date(),
+  },
+  {
+    id: 'rest-3',
+    name: 'Burger Lab',
+    description: 'Gourmet burgers with premium ingredients and unique flavors',
+    imageUrl: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=800',
+    coverImageUrl: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200',
+    cuisine: ['Fast Food', 'Burgers', 'American'],
+    rating: 4.5,
+    reviewCount: 2100,
+    deliveryTime: '25-35 min',
+    deliveryFee: 40,
+    minOrder: 400,
+    isOpen: true,
+    openingHours: {
+      monday: { open: '11:00', close: '02:00', isClosed: false },
+      tuesday: { open: '11:00', close: '02:00', isClosed: false },
+      wednesday: { open: '11:00', close: '02:00', isClosed: false },
+      thursday: { open: '11:00', close: '02:00', isClosed: false },
+      friday: { open: '11:00', close: '02:00', isClosed: false },
+      saturday: { open: '11:00', close: '02:00', isClosed: false },
+      sunday: { open: '11:00', close: '00:00', isClosed: false },
+    },
+    address: 'DHA Phase 6, Karachi',
+    phone: '+92-300-9876543',
+    latitude: 24.8142,
+    longitude: 67.0505,
+    isFeatured: false,
+    isPromoted: true,
+    discount: {
+      type: 'fixed',
+      value: 100,
+      minOrder: 800,
+      code: 'BURGER100',
+      description: 'PKR 100 off on orders above 800',
+      validUntil: new Date('2024-12-31'),
+    },
+    tags: ['trending', 'fast', 'lunch'],
+    createdAt: new Date(),
+  },
+  {
+    id: 'rest-4',
+    name: 'BBQ Tonight',
+    description: 'Premium BBQ with authentic Pakistani flavors',
+    imageUrl: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800',
+    coverImageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200',
+    cuisine: ['BBQ', 'Pakistani', 'Grill'],
+    rating: 4.7,
+    reviewCount: 1500,
+    deliveryTime: '35-50 min',
+    deliveryFee: 60,
+    minOrder: 600,
+    isOpen: true,
+    openingHours: {
+      monday: { open: '18:00', close: '01:00', isClosed: false },
+      tuesday: { open: '18:00', close: '01:00', isClosed: false },
+      wednesday: { open: '18:00', close: '01:00', isClosed: false },
+      thursday: { open: '18:00', close: '01:00', isClosed: false },
+      friday: { open: '18:00', close: '02:00', isClosed: false },
+      saturday: { open: '18:00', close: '02:00', isClosed: false },
+      sunday: { open: '18:00', close: '01:00', isClosed: false },
+    },
+    address: 'Clifton Block 4, Karachi',
+    phone: '+92-300-4567890',
+    latitude: 24.8269,
+    longitude: 67.0359,
+    isFeatured: true,
+    isPromoted: false,
+    tags: ['dinner', 'weekend'],
+    createdAt: new Date(),
+  },
+  {
+    id: 'rest-5',
+    name: 'Sweet Tooth',
+    description: 'Delicious desserts, cakes, and sweet treats',
+    imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800',
+    coverImageUrl: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200',
+    cuisine: ['Desserts', 'Bakery', 'Sweets'],
+    rating: 4.4,
+    reviewCount: 750,
+    deliveryTime: '20-30 min',
+    deliveryFee: 30,
+    minOrder: 300,
+    isOpen: true,
+    openingHours: {
+      monday: { open: '10:00', close: '23:00', isClosed: false },
+      tuesday: { open: '10:00', close: '23:00', isClosed: false },
+      wednesday: { open: '10:00', close: '23:00', isClosed: false },
+      thursday: { open: '10:00', close: '23:00', isClosed: false },
+      friday: { open: '10:00', close: '23:00', isClosed: false },
+      saturday: { open: '10:00', close: '23:00', isClosed: false },
+      sunday: { open: '11:00', close: '22:00', isClosed: false },
+    },
+    address: 'Defence Phase 5, Karachi',
+    phone: '+92-300-1122334',
+    latitude: 24.8148,
+    longitude: 67.0576,
+    isFeatured: false,
+    isPromoted: false,
+    tags: ['dessert', 'sweet'],
+    createdAt: new Date(),
+  },
+];
+
+// Sample Menu Items
+export const sampleMenuItems: MenuItem[] = [
+  // Karachi Biryani House
+  {
+    id: 'item-1',
+    restaurantId: 'rest-1',
+    categoryId: 'biryani',
+    name: 'Chicken Biryani',
+    nameUrdu: 'چکن بریانی',
+    description: 'Aromatic basmati rice cooked with tender chicken and special spices',
+    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400',
+    price: 550,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: true,
+    isVegetarian: false,
+    isSpicy: true,
+    rating: 4.8,
+    reviewCount: 500,
+    customizationGroups: [
+      {
+        id: 'cg-1',
+        name: 'Spice Level',
+        description: 'Choose your preferred spice level',
+        isRequired: true,
+        minSelections: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-1', name: 'Mild', price: 0 },
+          { id: 'opt-2', name: 'Medium', price: 0 },
+          { id: 'opt-3', name: 'Hot', price: 0 },
+          { id: 'opt-4', name: 'Extra Hot', price: 0 },
+        ],
+      },
+      {
+        id: 'cg-2',
+        name: 'Portion Size',
+        isRequired: true,
+        minSelections: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-5', name: 'Regular', price: 0 },
+          { id: 'opt-6', name: 'Large (+PKR 150)', price: 150 },
+          { id: 'opt-7', name: 'Family (+PKR 400)', price: 400 },
+        ],
+      },
+    ],
+    addons: [
+      { id: 'addon-1', name: 'Extra Raita', price: 30 },
+      { id: 'addon-2', name: 'Salad', price: 50 },
+      { id: 'addon-3', name: 'Extra Chicken Piece', price: 150 },
+    ],
+    tags: ['bestseller', 'spicy'],
+    nutritionInfo: {
+      calories: 650,
+      protein: 35,
+      carbs: 80,
+      fat: 20,
+    },
+    preparationTime: 25,
+  },
+  {
+    id: 'item-2',
+    restaurantId: 'rest-1',
+    categoryId: 'biryani',
+    name: 'Mutton Biryani',
+    nameUrdu: 'مٹن بریانی',
+    description: 'Premium mutton biryani with tender meat and fragrant rice',
+    imageUrl: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400',
+    price: 850,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: false,
+    isVegetarian: false,
+    isSpicy: true,
+    rating: 4.7,
+    reviewCount: 350,
+    customizationGroups: [
+      {
+        id: 'cg-1',
+        name: 'Spice Level',
+        isRequired: true,
+        minSelections: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-1', name: 'Mild', price: 0 },
+          { id: 'opt-2', name: 'Medium', price: 0 },
+          { id: 'opt-3', name: 'Hot', price: 0 },
+        ],
+      },
+    ],
+    addons: [
+      { id: 'addon-1', name: 'Extra Raita', price: 30 },
+      { id: 'addon-2', name: 'Salad', price: 50 },
+    ],
+    tags: ['premium', 'mutton'],
+    preparationTime: 35,
+  },
+  
+  // Lahore Karahi Point
+  {
+    id: 'item-3',
+    restaurantId: 'rest-2',
+    categoryId: 'karahi',
+    name: 'Chicken Karahi',
+    nameUrdu: 'چکن کڑاہی',
+    description: 'Traditional desi chicken karahi cooked in pure ghee with fresh tomatoes and spices',
+    imageUrl: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400',
+    price: 1200,
+    originalPrice: 1400,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: true,
+    isVegetarian: false,
+    isSpicy: true,
+    rating: 4.9,
+    reviewCount: 420,
+    customizationGroups: [
+      {
+        id: 'cg-3',
+        name: 'Size',
+        isRequired: true,
+        minSelections: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-8', name: 'Half (Serves 2)', price: 0 },
+          { id: 'opt-9', name: 'Full (Serves 4)', price: 800 },
+        ],
+      },
+    ],
+    addons: [
+      { id: 'addon-4', name: 'Naan', price: 40 },
+      { id: 'addon-5', name: 'Roghni Naan', price: 60 },
+      { id: 'addon-6', name: 'Raita', price: 50 },
+    ],
+    tags: ['special', 'karahi'],
+    preparationTime: 30,
+  },
+  
+  // Burger Lab
+  {
+    id: 'item-4',
+    restaurantId: 'rest-3',
+    categoryId: 'fast-food',
+    name: 'Classic Beef Burger',
+    description: 'Juicy beef patty with fresh lettuce, tomato, and special sauce',
+    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400',
+    price: 650,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: true,
+    isVegetarian: false,
+    isSpicy: false,
+    rating: 4.6,
+    reviewCount: 280,
+    customizationGroups: [
+      {
+        id: 'cg-4',
+        name: 'Cheese',
+        isRequired: false,
+        minSelections: 0,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-10', name: 'Add Cheese', price: 80 },
+        ],
+      },
+    ],
+    addons: [
+      { id: 'addon-7', name: 'Fries', price: 150 },
+      { id: 'addon-8', name: 'Coke', price: 100 },
+    ],
+    tags: ['burger', 'fast'],
+    preparationTime: 15,
+  },
+  
+  // BBQ Tonight
+  {
+    id: 'item-5',
+    restaurantId: 'rest-4',
+    categoryId: 'bbq',
+    name: 'Chicken Tikka',
+    nameUrdu: 'چکن تکہ',
+    description: 'Tender chicken pieces marinated in yogurt and spices, grilled to perfection',
+    imageUrl: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400',
+    price: 450,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: true,
+    isVegetarian: false,
+    isSpicy: true,
+    rating: 4.7,
+    reviewCount: 380,
+    customizationGroups: [],
+    addons: [
+      { id: 'addon-9', name: 'Mint Chutney', price: 30 },
+      { id: 'addon-10', name: 'Naan', price: 40 },
+    ],
+    tags: ['bbq', 'grill'],
+    preparationTime: 25,
+  },
+  
+  // Sweet Tooth
+  {
+    id: 'item-6',
+    restaurantId: 'rest-5',
+    categoryId: 'desserts',
+    name: 'Gulab Jamun',
+    nameUrdu: 'گلاب جامن',
+    description: 'Soft fried dumplings soaked in sweet rose-flavored syrup',
+    imageUrl: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400',
+    price: 200,
+    isAvailable: true,
+    isPopular: true,
+    isRecommended: true,
+    isVegetarian: true,
+    isSpicy: false,
+    rating: 4.5,
+    reviewCount: 200,
+    customizationGroups: [
+      {
+        id: 'cg-5',
+        name: 'Quantity',
+        isRequired: true,
+        minSelections: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt-11', name: '2 Pieces', price: 0 },
+          { id: 'opt-12', name: '4 Pieces', price: 180 },
+          { id: 'opt-13', name: '6 Pieces', price: 350 },
+        ],
+      },
+    ],
+    addons: [],
+    tags: ['sweet', 'dessert'],
+    preparationTime: 10,
+  },
+];
+
+// Seed function to add data to Firestore
+export const seedDatabase = async (db: any) => {
+  try {
+    // Add categories
+    for (const category of sampleCategories) {
+      await db.collection('categories').doc(category.id).set(category);
+    }
+    console.log('Categories added');
+
+    // Add restaurants
+    for (const restaurant of sampleRestaurants) {
+      await db.collection('restaurants').doc(restaurant.id).set(restaurant);
+    }
+    console.log('Restaurants added');
+
+    // Add menu items
+    for (const item of sampleMenuItems) {
+      await db.collection('menuItems').doc(item.id).set(item);
+    }
+    console.log('Menu items added');
+
+    console.log('Database seeded successfully!');
+  } catch (error) {
+    console.error('Error seeding database:', error);
+  }
+};
